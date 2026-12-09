@@ -1,0 +1,18 @@
+# OpenClaw Git Basics
+
+A small learning project for practicing Git in PowerShell, then publishing your work to your own GitHub repository. No application or dependencies are required.
+
+Start with [the step-by-step tutorial](TUTORIAL.md). It covers `git init`, `git add`, `git commit`, `git push`, `git pull`, and `git status`, with a short practice exercise.
+
+## Project structure
+
+```text
+openclaw-basics/
+├── README.md       Project introduction
+├── TUTORIAL.md     Beginner lesson and PowerShell walkthrough
+└── .gitignore      Files to keep out of version control
+```
+
+Working directory: `C:/Projects/Openclaw_Projects/openclaw-basics`
+
+The commands in [TUTORIAL.md](TUTORIAL.md) are instructions for you to run, not a claim that initialization, commits, authentication, or publishing have already happened. Choose public or private visibility before publishing; never include secrets.
