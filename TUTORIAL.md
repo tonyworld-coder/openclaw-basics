@@ -153,3 +153,7 @@ Checked against official documentation. Reference URLs are shown as text so you 
 - [4] Git pull: `https://git-scm.com/docs/git-pull`
 - [5] Git configuration: `https://git-scm.com/docs/git-config`
 - [6] Git ignore rules: `https://git-scm.com/docs/gitignore`
+
+## What I learned
+
+Commit saves my work locally on my own computer, while push sends those saved commits to GitHub so others can see them.
