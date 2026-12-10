@@ -157,3 +157,78 @@ Checked against official documentation. Reference URLs are shown as text so you 
 ## What I learned
 
 Commit saves my work locally on my own computer, while push sends those saved commits to GitHub so others can see them.
+
+## 10. How I set up config and memory
+
+I am Tony, and OpenClaw is already installed on my Windows computer. I inspect my existing setup instead of replacing it with a sample. [7][8]
+
+### My small steps
+
+1. I ask: "Inspect my active OpenClaw config with secrets hidden. Show the config path and workspace, but change nothing." In PowerShell, I can check:
+
+   ```powershell
+   openclaw config file
+   openclaw config get agents.defaults.workspace
+   ```
+
+2. I keep settings and notes separate. My usual settings file is `C:/Users/TONY/.openclaw/openclaw.json`; the active path above takes priority. My workspace is `C:/Users/TONY/.openclaw/workspace`. Inside it, `MEMORY.md` holds durable facts and decisions, `USER.md` holds stable preferences, and `memory/YYYY-MM-DD.md` holds daily notes. [7][8]
+3. If I need a setting changed, I ask: "Check the supported setting first. Explain the smallest change, preserve everything else, then apply only my approved change through OpenClaw settings and validate it." I can use `openclaw configure` for selected settings and `openclaw config validate` afterward. I ask for a read-back; I never paste a whole example over my config. [8][9]
+4. I ask OpenClaw to read existing notes first, then create or merge my workspace `MEMORY.md` with my name and a short Day 1-3 learning summary. My current preferences belong in `USER.md`; a historical summary can mention what I learned about them. I also request a deliberately public-safe learning snapshot at `C:/Projects/Openclaw_Projects/openclaw-basics/MEMORY.md`.
+
+**My repository snapshot is NOT active workspace memory and does NOT sync automatically.** I review it separately. I never blindly copy future private notes into my public repository.
+
+### My memory test
+
+I say: "Remember this harmless practice fact: my tutorial example plant is a sunflower. Save it in my workspace memory and read back the saved note." Then I start a fresh direct conversation and ask which plant I chose. If recall fails, I ask OpenClaw to inspect the saved note and memory-search status. A stale-index warning is not proof that the note was forgotten. I do not expect perfect recall. [7]
+
+## 11. How I connect Google Drive safely
+
+### My two sign-ins
+
+1. I ask OpenClaw to verify that `@composio/googledrive` is installed and enabled, with MCP server `composio-googledrive`. If missing, I ask it to install the approved Composio plugin, with any required approval. I do not add a duplicate server. [10][12]
+2. **First, I authorize MCP.** In my direct chat, I ask: "Connect my composio-googledrive MCP server and generate a fresh sign-in link." Alternatively, I open the installed plugin in Settings and choose its account Connect/Sign in action; the documented label is **Accounts → Sign in**. I complete the provider sign-in and consent, return to OpenClaw, and send another message. [10][11]
+3. **Then, I connect my Google Drive account through Composio.** If the first real list attempt reports a missing account, I ask for Composio's fresh Google Drive connection link. I choose my intended Google account and review its consent screen. After I say "done," I ask OpenClaw to check that the connection is active, then actually list a few files. **Active does not mean sufficient access.** [12]
+
+I never save sign-in links, codes, or tokens in this tutorial. An expired link means I request a new one. If the callback uses localhost, I complete it in the browser on my Gateway's Windows computer, not my phone. [11]
+
+### If something fails
+
+- **403 / insufficient scopes:** I reconnect the affected authorization layer and review the needed read/list permissions. I do not grant everything or write access just to list files. If the requested scope is absent or the error repeats, I stop and ask for auth-configuration inspection or support, not endless retries.
+- **ENOTFOUND login.composio.dev:** I treat this as DNS/network trouble, not a permission error. I check normal browser internet and the hostname spelling from the error. Optionally, I run the read-only PowerShell check `Resolve-DnsName login.composio.dev`. I reconnect to my normal working internet and retry once. Persistent trouble needs provider/network/operator help, not unnecessary reauthorization, disabled firewall/TLS, or DNS configuration changes.
+- **Successful empty list:** I know only that no files were visible to that request, not that my Drive is empty.
+
+### My scoped practice
+
+I ask: "In OpenClaw Test, show only files whose names start with Screenshot_. Preview moving only those files to From Telegram; ask if either folder is ambiguous." After reviewing, I authorize those moves. Moving needs intentional write access. I ask OpenClaw to verify both the source and destination afterward, leaving everything else alone.
+
+### My safe publishing exercise
+
+These are instructions, not a claim that I published. In my existing repository, I run:
+
+```powershell
+Set-Location 'C:/Projects/Openclaw_Projects/openclaw-basics'
+git status
+git diff --staged --name-only
+git add -- TUTORIAL.md MEMORY.md
+git diff --staged
+git diff --staged --name-only
+```
+
+I stop if unrelated changes are staged. I review both files for secrets and private notes; only these two files should be staged. Then I run:
+
+```powershell
+git commit -m "Add config memory and Drive lessons"
+git push
+git status
+```
+
+I verify the commit on GitHub. I reuse my existing repository and remote: no new `git init`, new remote, or force-push. If a command fails, I stop.
+
+### My references
+
+- [7] Memory: `https://docs.openclaw.ai/concepts/memory`
+- [8] Configuration: `https://docs.openclaw.ai/gateway/configuration`
+- [9] Config CLI: `https://docs.openclaw.ai/cli/config`
+- [10] MCP Settings: `https://docs.openclaw.ai/cli/mcp/control-ui`
+- [11] OAuth: `https://docs.openclaw.ai/cli/mcp/transports`
+- [12] Installed plugin `README.md` and `.mcp.json` in `C:/Users/TONY/.openclaw/extensions/composio-googledrive/`; installed Composio connection-tool documentation. I checked the matching local OpenClaw docs for these steps.
