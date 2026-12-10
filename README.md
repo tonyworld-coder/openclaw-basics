@@ -1,3 +1,10 @@
+# Day 3 - Google Drive Progress
+
+December 10, 2026 (Africa/Lagos). Connected Google Drive, verified real file access, and organized selected files through Telegram.
+
+- [Read the Day 3 progress notes](GOOGLE-DRIVE.md).
+- [Open the From Telegram folder in Google Drive](https://drive.google.com/drive/folders/1ffnE1hKAdXL6MBr7kfS_ieazFIkjGS6x). Sharing permissions are unchanged; this link does not automatically make the folder public.
+
 # OpenClaw Git Basics
 
 A small learning project for practicing Git in PowerShell, then publishing your work to your own GitHub repository. No application or dependencies are required.
