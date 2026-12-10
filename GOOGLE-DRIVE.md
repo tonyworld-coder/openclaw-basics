@@ -23,6 +23,8 @@ The example screenshot identified by `04-45-11-319` was absent from **OpenClaw T
 
 [Open From Telegram in Google Drive](https://drive.google.com/drive/folders/1ffnE1hKAdXL6MBr7kfS_ieazFIkjGS6x). Sharing permissions were unchanged. Including this link does not automatically make the folder public or grant access.
 
+[OpenClaw Test - 5 files left, no screenshots remain](https://drive.google.com/drive/folders/1CoOkYGdqvHuXDhA1v0Ytesyo7z1sSmte).
+
 ## Lessons to reuse
 
 1. **Installation is not authorization.** Enable the integration and complete the required account permissions.

@@ -4,6 +4,7 @@ December 10, 2026 (Africa/Lagos). Connected Google Drive, verified real file acc
 
 - [Read the Day 3 progress notes](GOOGLE-DRIVE.md).
 - [Open the From Telegram folder in Google Drive](https://drive.google.com/drive/folders/1ffnE1hKAdXL6MBr7kfS_ieazFIkjGS6x). Sharing permissions are unchanged; this link does not automatically make the folder public.
+- [OpenClaw Test - 5 files left, no screenshots remain](https://drive.google.com/drive/folders/1CoOkYGdqvHuXDhA1v0Ytesyo7z1sSmte).
 
 # OpenClaw Git Basics
 
