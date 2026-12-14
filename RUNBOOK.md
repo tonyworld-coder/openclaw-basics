@@ -1,186 +1,137 @@
-\# Runbook - Simple To-Do API
+# Runbook - Learning Practice
 
+## My Goal
 
+My goal was to test the OpenAI API token that Prof renewed and practice pushing my work to GitHub. This is my learning record, not a deployment guide.
 
-\## 1. Overview
+## Prerequisites
 
-This Runbook explains how to setup, run, deploy and fix the Simple To-Do API.
+For this practice, I needed:
 
-The API allows users to create, view, update and delete tasks.
+- Windows PowerShell.
+- Git.
+- A GitHub account with access to my repository.
+- The OpenAI API token from Prof, kept private.
 
+## Step 1: Test My OpenAI API Token
 
+This is the command I recorded, with the real token replaced by a placeholder:
 
-Service Name: todo-api
+```powershell
+curl https://api.openai.com/v1/models -H "Authorization: Bearer PASTE_TOKEN_HERE"
+```
 
-Port: 3000
+If Windows PowerShell treats `curl` as an alias and rejects these arguments, I can use `curl.exe` instead:
 
-Base URL: http://localhost:3000
+```powershell
+curl.exe https://api.openai.com/v1/models -H "Authorization: Bearer PASTE_TOKEN_HERE"
+```
 
+The command returned a long list of models, including `gpt-4`, `gpt-4o-mini`, `gpt-5`, `whisper-1`, and `gpt-realtime`. I used the same old token that Prof renewed, not a newly issued token. This describes my original practice test, not a new test during this rewrite.
 
+A successful model-list response shows that authentication worked for that endpoint at the time. It does not prove that I have credits or permission for every model or that a paid inference request will succeed.
 
-\## 2. Prerequisites
+**Token safety:** I keep the real token out of this file, Git commits, screenshots, and shared terminal output. Replacing the placeholder directly in a terminal command can leave the token in shell history. If a real token is exposed, I ask Prof to revoke and replace it rather than just deleting it from the document.
 
-Before you start, make sure you have:
+## Step 2: Save My Work and Push to GitHub
 
-\- Node.js v18 or above
+During my original practice, I created `RUNBOOK.md` in this folder:
 
-\- Git
+```text
+C:\Users\HP\Documents\Openclaw_Projects\openclaw-basics
+```
 
-\- A code editor (VS Code / Notepad)
+This was my original practice location. That HP folder was not present on the machine used for this rewrite.
 
-\- 【entity-GitHub¦canonical\_name=GitHub】 account
+The existing checkout verified for this rewrite is:
 
+```powershell
+Set-Location "C:\Projects\Openclaw_Projects\openclaw-basics"
+```
 
+Before publishing, I check the repository, branch, changes, and staged files:
 
-Check Node version:
+```powershell
+git status --short
+git branch --show-current
+git remote -v
+git diff -- RUNBOOK.md
+git diff --cached --name-only
+```
 
-node -v
+These are the Git commands from my practice:
 
-
-
-\## 3. Setup
-
-Clone the project:
-
-git clone https://github.com/YOUR-USERNAME/my-runbook.git
-
-cd my-runbook
-
-
-
-Install dependencies:
-
-npm install
-
-
-
-Create env file:
-
-Copy .env.example to .env and fill your values.
-
-
-
-\## 4. How to Run Locally
-
-Start the API:
-
-npm start
-
-
-
-Or for development:
-
-npm run dev
-
-
-
-Test if it is working:
-
-Open your browser and go to:
-
-http://localhost:3000/tasks
-
-
-
-You should see a list of tasks.
-
-
-
-\## 5. API Endpoints
-
-\- GET /tasks - Get all tasks
-
-\- POST /tasks - Create a new task
-
-\- GET /tasks/:id - Get one task
-
-\- PUT /tasks/:id - Update a task
-
-\- DELETE /tasks/:id - Delete a task
-
-
-
-\## 6. How to Deploy
-
-1\. Commit your changes
-
-2\. Push to GitHub:
-
+```powershell
+git add RUNBOOK.md
+git commit -m "Add Runbook practice"
 git push origin main
+```
 
-3\. Deploy to your server / hosting platform
+I run them one at a time. After `git add RUNBOOK.md` and before committing, I review:
 
-4\. Set the environment variables on the server
+```powershell
+git diff --cached --name-only
+git diff --cached -- RUNBOOK.md
+```
 
-5\. Restart the service
+I proceed only when the staged changes contain `RUNBOOK.md` alone and no secrets. If another file is staged, I stop and resolve that separately rather than include someone else's work.
 
+## Step 3: Verify My Work on GitHub
 
+After a successful push, I open my repository:
 
-\## 7. Health Check
+```text
+https://github.com/tonyworld-coder/openclaw-basics
+```
 
-Check if the service is alive:
+I select the branch I pushed, open `RUNBOOK.md`, and check that the title is **Runbook - Learning Practice** and the updated content is visible. I also check the latest commit so I do not mistake an older version for the new one.
 
-curl http://localhost:3000/tasks
+## Troubleshooting
 
+### Incorrect API key
 
+An incorrect-key error means I should check for a wrong, mistyped, invalid, or revoked key. I check that I used the token Prof intended and that I did not leave `PASTE_TOKEN_HERE` in the command. I never paste the real token into a chat or issue when asking for help.
 
-If it returns tasks, it is healthy.
+### Exceeded quota
 
-If it returns nothing or error, see Troubleshooting.
+A quota error can mean exhausted credits or a billing, budget, or usage limit. It does **not** necessarily mean the token expired. I read the error message and code, then ask Prof or the account owner to check billing and limits. Repeating the same request does not fix exhausted credits.
 
+### PowerShell rejects the curl command
 
+I try the `curl.exe` version shown in Step 1 if the `curl` alias is interfering. I read the response body for an API error rather than treating any terminal output as success.
 
-\## 8. Common Issues \& Fixes
+### Git push fails
 
+I read the full error and check:
 
+```powershell
+git status
+git branch --show-current
+git remote -v
+```
 
-\*\*Issue 1: Port already in use\*\*
+- For a network error, I check my connection.
+- For an authentication or permission error, I check my GitHub sign-in and repository access. The OpenAI token is not a GitHub credential.
+- For a non-fast-forward rejection, I fetch the remote changes with `git fetch origin`, review what changed, and ask for help integrating the work if needed. I do not force-push or reset away work.
+- If Git says there is nothing to commit, I check whether the intended changes are already committed before retrying.
 
-Error: Port 3000 is already in use
+### main versus master
 
-Fix: Stop the other app using port 3000, or change PORT in .env to 3001 and restart.
+The verified checkout uses `main`, which matches my recorded `git push origin main` command. In another checkout, I first check the current branch and the intended GitHub branch. If the agreed branch is `master`, I use `git push origin master` instead. I do not blindly rename branches or force a push to make an error disappear.
 
+## What I Learned
 
+- I can use `curl` to send an API request and inspect its response.
+- A model list and an error response mean different things; authentication success is not a guarantee of available credits or paid inference access.
+- `git add` stages the changes I choose.
+- `git commit` records staged changes locally.
+- `git push` sends local commits to the remote repository.
+- I should review exactly what I am publishing and verify the result on GitHub.
+- I must keep API tokens private.
 
-\*\*Issue 2: npm install fails\*\*
+## Technical References
 
-Fix: Delete node\_modules and package-lock.json, then run npm install again.
+I used the official OpenAI documentation to distinguish authentication errors from quota errors and understand the model-list endpoint:
 
-
-
-\*\*Issue 3: API returns 500 error\*\*
-
-Fix: Check the logs in the terminal, check your .env values, restart the API.
-
-
-
-\*\*Issue 4: Cannot connect to GitHub\*\*
-
-Fix: Check your internet, check your git remote with: git remote -v
-
-
-
-\## 9. Rollback
-
-If deployment fails:
-
-1\. Go back to last working commit:
-
-git log --oneline
-
-git revert <last-working-commit>
-
-2\. Push again:
-
-git push origin main
-
-3\. Restart the service
-
-
-
-\## 10. Contact
-
-Owner: Your Name
-
-Escalation: Prof / Team Lead
-
+- Error codes: `https://developers.openai.com/api/docs/guides/error-codes`
+- List models: `https://developers.openai.com/api/reference/resources/models/methods/list`
