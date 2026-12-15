@@ -119,6 +119,8 @@ The full hash from `git rev-parse HEAD` must match the hash beside `refs/heads/m
 - [ ] Pushed.
 - [ ] Verified on GitHub.
 
+---
+
 Last Updated 15 December 2026
 
 Rollback: Run `git log --oneline -- RUNBOOK.md` to identify the unwanted RUNBOOK-only commit, then run `git revert <commit-hash>` and `git push origin main` to publish its reversal.
